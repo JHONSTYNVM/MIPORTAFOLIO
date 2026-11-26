@@ -245,6 +245,29 @@
             <p id="assignment-message" class="dialog-message" role="status"></p>
         </form>
     </dialog>
+
+    <dialog id="image-viewer" class="image-viewer" aria-labelledby="image-viewer-title">
+        <div class="image-viewer-layout">
+            <div class="image-viewer-header">
+                <h2 id="image-viewer-title">Imagen</h2>
+                <button type="button" data-image-close autofocus>Cerrar <span aria-hidden="true">×</span></button>
+            </div>
+            <div class="image-viewer-stage" tabindex="0" role="region" aria-label="Vista de la imagen" aria-describedby="image-viewer-help">
+                <img alt="" draggable="false" hidden>
+                <p class="image-viewer-status" role="status"></p>
+            </div>
+            <div class="image-viewer-footer">
+                <div class="image-viewer-tools" role="group" aria-label="Controles de zoom">
+                    <button type="button" data-image-zoom="out" aria-label="Alejar" disabled>−</button>
+                    <output aria-label="Nivel de zoom">100%</output>
+                    <button type="button" data-image-zoom="in" aria-label="Acercar" disabled>+</button>
+                    <button type="button" data-image-zoom="reset" disabled>Ajustar</button>
+                </div>
+                <a data-image-original target="_blank" rel="noopener">Abrir original ↗</a>
+                <p id="image-viewer-help">Acerca con los botones, la rueda o dos dedos. Arrastra la foto ampliada para ver otra zona.</p>
+            </div>
+        </div>
+    </dialog>
 </main>
 
 <footer>
@@ -255,6 +278,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/cursos.js"></script>
+<script src="js/visor-imagen.js" defer></script>
 
     <script src="chatbot/conocimiento.js" defer></script>
     <script src="chatbot/motor.js" defer></script>

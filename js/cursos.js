@@ -187,6 +187,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     }
 
+    function isImageMaterial(material, url) {
+        const mime = (material.mime_type || '').toLowerCase();
+        if (mime.startsWith('image/')) return true;
+        if (mime && mime !== 'application/octet-stream') return false;
+
+        const imageExtension = /\.(?:avif|bmp|gif|heic|heif|ico|jpe?g|png|svg|tiff?|webp)$/i;
+        const urlPath = url.split(/[?#]/, 1)[0];
+        return imageExtension.test(urlPath) || (material.material_type !== 'url' &&
+            [material.storage_path, material.name].some(value => imageExtension.test(value || '')));
+    }
+
 
     /* =====================================================
        MOSTRAR MATERIALES
@@ -194,6 +205,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function renderMaterial(material) {
         const viewUrl = materialViewUrl(material);
+        const imagePreview = viewUrl && isImageMaterial(material, viewUrl)
+            ? ' aria-haspopup="dialog" data-image-preview="' + escapeHTML(material.name || 'Imagen') + '"'
+            : '';
         const downloadUrl = material.file_url || material.external_url || '';
         const meta = [material.material_type === 'url' ? 'Enlace externo' : 'Archivo',
             formatBytes(material.file_size)].filter(Boolean).join(' · ');
@@ -203,7 +217,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             (material.description ? '<p class="material-description">' + escapeHTML(material.description) + '</p>' : '') +
             '<span class="material-meta">' + escapeHTML(meta) + '</span></div>' +
             '<div class="material-acciones">' +
-            (viewUrl ? '<a href="' + escapeHTML(viewUrl) + '" target="_blank" rel="noopener">👁 Visualizar</a>' : '') +
+            (viewUrl ? '<a href="' + escapeHTML(viewUrl) + '" target="_blank" rel="noopener"' + imagePreview + '>👁 Visualizar</a>' : '') +
             (downloadUrl ? '<button type="button" class="material-download" data-url="' + escapeHTML(downloadUrl) + '" data-name="' + escapeHTML(material.name || 'material') + '">↓ Descargar</button>' : '') +
             (isAdmin ? '<button type="button" data-gallery-action="assign" data-id="' + escapeHTML(material.id) + '" ' + (galleriesReady ? '' : 'disabled') + '>Cambiar galería</button>' +
                 '<button type="button" class="material-delete" data-id="' + escapeHTML(material.id) + '">🗑 Eliminar</button>' : '') +
