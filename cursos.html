@@ -250,21 +250,44 @@
         <div class="image-viewer-layout">
             <div class="image-viewer-header">
                 <h2 id="image-viewer-title">Imagen</h2>
-                <button type="button" data-image-close autofocus>Cerrar <span aria-hidden="true">×</span></button>
+                <div class="image-viewer-header-actions">
+                    <button type="button" data-image-fullscreen aria-label="Pantalla completa" title="Pantalla completa">
+                        <span class="image-viewer-icon" aria-hidden="true">⛶</span>
+                        <span class="image-viewer-fullscreen-label">Pantalla completa</span>
+                    </button>
+                    <button type="button" data-image-close aria-label="Cerrar visor" title="Cerrar visor" autofocus>
+                        <span class="image-viewer-icon" aria-hidden="true">×</span>
+                    </button>
+                </div>
             </div>
-            <div class="image-viewer-stage" tabindex="0" role="region" aria-label="Vista de la imagen" aria-describedby="image-viewer-help">
-                <img alt="" draggable="false" hidden>
-                <p class="image-viewer-status" role="status"></p>
+            <div class="image-viewer-canvas">
+                <div class="image-viewer-stage" tabindex="0" role="region" aria-label="Vista de la imagen" aria-describedby="image-viewer-help">
+                    <img alt="" draggable="false" hidden>
+                    <p class="image-viewer-status" role="status"></p>
+                </div>
+                <button id="image-viewer-map" class="image-viewer-map" type="button" aria-label="Mapa de la imagen. Toca, arrastra o usa las flechas para recorrerla" hidden>
+                    <span class="image-viewer-map-label" aria-hidden="true">Vista general</span>
+                    <span class="image-viewer-map-preview" aria-hidden="true">
+                        <canvas></canvas><span class="image-viewer-map-frame"></span>
+                    </span>
+                </button>
             </div>
             <div class="image-viewer-footer">
                 <div class="image-viewer-tools" role="group" aria-label="Controles de zoom">
                     <button type="button" data-image-zoom="out" aria-label="Alejar" disabled>−</button>
-                    <output aria-label="Nivel de zoom">100%</output>
+                    <div class="image-viewer-meter">
+                        <output aria-hidden="true">—</output>
+                        <input type="range" min="0" max="100" value="0" step="any" aria-label="Nivel de zoom" disabled>
+                    </div>
                     <button type="button" data-image-zoom="in" aria-label="Acercar" disabled>+</button>
-                    <button type="button" data-image-zoom="reset" disabled>Ajustar</button>
                 </div>
-                <a data-image-original target="_blank" rel="noopener">Abrir original ↗</a>
-                <p id="image-viewer-help">Acerca con los botones, la rueda o dos dedos. Arrastra la foto ampliada para ver otra zona.</p>
+                <div class="image-viewer-presets">
+                    <button type="button" data-image-zoom="reset" disabled>Ver todo</button>
+                    <button type="button" data-image-zoom="width" disabled>Al ancho</button>
+                    <button type="button" data-image-map-toggle aria-controls="image-viewer-map" aria-expanded="false" disabled>Mapa</button>
+                </div>
+                <a data-image-original target="_blank" rel="noopener">Original ↗</a>
+                <p id="image-viewer-help">Arrastra la imagen ampliada o usa el mapa para ir a otra zona.</p>
             </div>
         </div>
     </dialog>
