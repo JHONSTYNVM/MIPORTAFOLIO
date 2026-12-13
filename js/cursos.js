@@ -237,6 +237,30 @@ document.addEventListener('DOMContentLoaded', async () => {
                 '<p class="materiales-vacios">Aún no hay materiales en esta galería.</p>') + '</div></section>';
     }
 
+    const axoraPlatformGalleryId = '85cb4f5e-ecef-4c5b-af3d-f4e7c2d5fe51';
+    // Orden de presentación de Taller VII, Semana 16.
+    const workshopWeek16GalleryOrder = new Map([
+        axoraPlatformGalleryId,
+        '2a68f2a4-3d3a-4485-9cd3-7729e8d95871',
+        '43da602b-554a-49e4-bbdf-4f5e7c0dbe46',
+        '6edf7e40-adfc-442d-b4b8-4105d97f9b55',
+        '0187cd17-edc7-4c11-b0ff-2c26d3cdf265',
+        'a46526e9-bb82-4317-8fde-d53f14582cdd',
+        '4d89ed88-aa6e-499d-bf76-befa4741e01a',
+        '2d5f8e9a-5d80-4678-905f-57714bcaf76c',
+        '0e663e42-52f9-4016-b7ed-550457019e54',
+        '389baf1d-7002-4a9a-adf8-c31a697ab10f',
+        'dd0e33f8-0984-4983-af3b-998493324d63',
+        '000d7a13-2756-4f2d-8630-21352b30a6c7',
+        'c57e6f95-cf86-4cb6-90f8-1580e9fb814b',
+        'ad130603-28f3-464b-8ca8-1e103b8737e7'
+    ].map((id, position) => [id, position]));
+    const axoraPlatformMaterialOrder = new Map([['856', 0], ['857', 1]]); // Enlace directo, PDF con QR.
+
+    function byPresentationOrder(order) {
+        return (a, b) => (order.get(String(a.id)) ?? order.size) - (order.get(String(b.id)) ?? order.size);
+    }
+
     function renderMaterials() {
         document.querySelectorAll('.semana[data-course][data-week]').forEach(semana => {
             const course = semana.dataset.course;
@@ -244,6 +268,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             const list = materiales.filter(m => m.course_key === course &&
                 Number(m.week_number) === week && m.published !== false);
             const weekGalleries = galerias.filter(g => g.course_key === course && Number(g.week_number) === week);
+            const isWorkshopWeek16 = course === 'desarrollo' && week === 16;
+            if (isWorkshopWeek16) weekGalleries.sort(byPresentationOrder(workshopWeek16GalleryOrder));
             const ids = new Set(weekGalleries.map(g => String(g.id)));
             // Conservar visibles los registros antiguos y asignaciones aún no disponibles.
             const unassigned = list.filter(m => !m.gallery_id || !ids.has(String(m.gallery_id)));
@@ -252,8 +278,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             semana.dataset.files = list.length;
             const content = semana.querySelector('.materiales-contenido');
             if (!content) return;
-            content.innerHTML = weekGalleries.map(g => renderGallery(g,
-                list.filter(m => String(m.gallery_id) === String(g.id)))).join('');
+            content.innerHTML = weekGalleries.map(g => {
+                const items = list.filter(m => String(m.gallery_id) === String(g.id));
+                if (isWorkshopWeek16 && g.id === axoraPlatformGalleryId) {
+                    items.sort(byPresentationOrder(axoraPlatformMaterialOrder));
+                }
+                return renderGallery(g, items);
+            }).join('');
             if (unassigned.length) {
                 content.innerHTML += '<section class="gallery-block gallery-unassigned">' +
                     '<header class="gallery-heading"><h4>Materiales sin galería</h4></header>' +
