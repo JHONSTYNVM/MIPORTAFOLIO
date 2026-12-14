@@ -256,6 +256,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         'ad130603-28f3-464b-8ca8-1e103b8737e7'
     ].map((id, position) => [id, position]));
     const axoraPlatformMaterialOrder = new Map([['856', 0], ['857', 1]]); // Enlace directo, PDF con QR.
+    const visualAlgorithmsGalleryId = '0d87e994-a57e-4cf3-a37e-746957e018ee';
+    const visualAlgorithmsMaterialOrder = new Map([
+        '872', '909', '910', '911', '912' // ZIP e infografías 01 a 04.
+    ].map((id, position) => [id, position]));
 
     function byPresentationOrder(order) {
         return (a, b) => (order.get(String(a.id)) ?? order.size) - (order.get(String(b.id)) ?? order.size);
@@ -282,6 +286,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const items = list.filter(m => String(m.gallery_id) === String(g.id));
                 if (isWorkshopWeek16 && g.id === axoraPlatformGalleryId) {
                     items.sort(byPresentationOrder(axoraPlatformMaterialOrder));
+                }
+                if (course === 'algoritmos' && week === 16 && g.id === visualAlgorithmsGalleryId) {
+                    items.sort(byPresentationOrder(visualAlgorithmsMaterialOrder));
                 }
                 return renderGallery(g, items);
             }).join('');
